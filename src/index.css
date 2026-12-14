@@ -1,0 +1,187 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-display: 'Orbitron', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+    --font-sans: 'Inter', system-ui, sans-serif;
+  }
+
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    font-family: var(--font-sans);
+    background-color: #eaecef;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-tech {
+  font-family: var(--font-mono);
+}
+
+@keyframes cyberGridScroll {
+  0% {
+    transform: perspective(600px) rotateX(68deg) translateY(0);
+  }
+  100% {
+    transform: perspective(600px) rotateX(68deg) translateY(64px);
+  }
+}
+
+@keyframes scanlineMove {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(100vh);
+  }
+}
+
+@keyframes holoShimmer {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.cyber-grid-plane {
+  position: absolute;
+  inset: -40% -50% -20% -50%;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(56, 189, 248, 0.14) 1px, transparent 1px);
+  background-size: 64px 64px;
+  animation: cyberGridScroll 3.2s linear infinite;
+  mask-image: radial-gradient(ellipse 75% 60% at 50% 60%, #000 12%, transparent 80%);
+  -webkit-mask-image: radial-gradient(ellipse 75% 60% at 50% 60%, #000 12%, transparent 80%);
+}
+
+.studio-grid-plane {
+  position: absolute;
+  inset: -40% -50% -20% -50%;
+  background-image:
+    linear-gradient(to right, rgba(28, 30, 33, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(28, 30, 33, 0.08) 1px, transparent 1px);
+  background-size: 56px 56px;
+  animation: cyberGridScroll 4.6s linear infinite;
+  mask-image: radial-gradient(ellipse 75% 60% at 50% 60%, #000 14%, transparent 78%);
+  -webkit-mask-image: radial-gradient(ellipse 75% 60% at 50% 60%, #000 14%, transparent 78%);
+}
+
+.cyber-scanline {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(255, 255, 255, 0.03) 50%,
+    transparent 100%
+  );
+  height: 140px;
+  animation: scanlineMove 8s linear infinite;
+  pointer-events: none;
+}
+
+/* Dark Mode Frosted Glass Panel */
+.glass-panel {
+  background: rgba(0, 0, 0, 0.42);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow:
+    0 20px 50px rgba(0, 0, 0, 0.6),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+/* TACTICAL CAD Nocturnal Telemetry Panel — Zero border-radius, crisp hairline borders */
+.tactical-panel {
+  background: rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 0 !important;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8);
+}
+
+/* Enforce razor-sharp rounded-none avionics geometry across all HUD controls in TACTICAL CAD */
+[data-theme='tactical-cad'] .tactical-hud-scope,
+[data-theme='tactical-cad'] .tactical-hud-scope * {
+  border-radius: 0 !important;
+}
+
+@keyframes telemetryMarquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.tactical-marquee {
+  animation: telemetryMarquee 26s linear infinite;
+}
+
+/* Braun / Teenage Engineering Industrial Hardware Panel */
+.studio-panel {
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(24, 24, 27, 0.15);
+  box-shadow:
+    0 8px 28px rgba(15, 23, 42, 0.07),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.studio-recess {
+  background: #eff1f4;
+  border: 1px solid rgba(24, 24, 27, 0.12);
+  box-shadow: inset 0 1px 3px rgba(15, 23, 42, 0.07);
+}
+
+.holo-border {
+  background: linear-gradient(
+    125deg,
+    rgba(255, 255, 255, 0.35),
+    rgba(56, 189, 248, 0.7),
+    rgba(192, 132, 252, 0.65),
+    rgba(251, 191, 36, 0.55),
+    rgba(255, 255, 255, 0.35)
+  );
+  background-size: 300% 300%;
+  animation: holoShimmer 6s ease infinite;
+}
+
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(113, 113, 122, 0.3);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(113, 113, 122, 0.5);
+}
